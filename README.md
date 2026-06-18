@@ -1,7 +1,7 @@
 ## 로보틱스 스터디
 로봇 소프트웨어 및 제어 시스템을 공부하며 실습한 코드와 기록을 누적하는 공간입니다.
 
-이 저장소는 ROS 1 환경에서 가장 기초적인 노드 간 통신 방식인 **Topic (Publish/Subscribe)** 모델을 구현하고 테스트한 실습 패키지입니다.
+---
 
 # [1] ROS 1 Basic: Talker & Listener (Publish/Subscribe)
 
