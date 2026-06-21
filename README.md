@@ -60,3 +60,37 @@ MATLAB 명령창에서 해당 폴더로 위치를 맞춘 후 아래 명령어를
 
 ```matlab
 mycall
+```
+
+---
+
+
+## [3] SolidWorks & MATLAB 실습: 3자유도 평면 로봇 팔 직접 모델링 및 URDF 변환
+
+ SolidWorks를 이용해 3자유도 평면 로봇 팔의 부품을 직접 모델링하고 조립한 뒤 URDF 패키지로 추출하여 MATLAB에서 검증하는 실습을 진행했습니다.
+
+### 관련 폴더 및 파일
+* `solidworks_urdf/`: 이번 실습 소스코드와 3D 모델 원본을 모아둔 폴더
+  * `cad_files/`: SolidWorks 원본 파트 및 어셈블리 파일 
+  * `planar3_robot/`: `sw2urdf` 플러그인을 통해 추출된 ROS 호환 URDF 패키지 (urdf, meshes 폴더 및 패키지 설정 파일 포함)
+
+### 학습 및 수정 내용
+* **부품 조립(Mate) 방식 숙지:** 부품 간 조립 시 모서리 선이 아닌 '꼭짓점 일치'로 메이트를 설정하여 평면 회전을 구현함.
+* **회전축(Z축) 좌표계 세팅:** 관절의 회전 중심축이 무조건 Z축을 향하도록 Reference Coordinate System을 설정하여 MATLAB 환경에서 로봇 팔이 벽이 아닌 평면에 맞게 회전하도록 수정함.
+* **URDF 추출 및 검증:** 생성된 URDF 패키지를 MATLAB의 `importrobot`으로 불러오고 각 관절에 특정 라디안 값(1.0, -1.5, 0.8)을 입력하여 기구학 체인이 정상 작동함을 최종 확인함.
+
+### 실행 방법
+MATLAB 명령창에서 파일이 저장된 폴더로 위치를 맞춘 후 아래 코드를 순서대로 실행합니다.
+
+```matlab
+% 1. 로봇 뼈대 및 3D 메쉬 데이터 불러오기
+robot = importrobot('planar3_robot/urdf/planar3_robot.urdf');
+
+% 2. 관절별 타겟 각도(라디안) 설정
+q = homeConfiguration(robot);
+q(1).JointPosition = 1.0; 
+q(2).JointPosition = -1.5; 
+q(3).JointPosition = 0.8; 
+
+% 3. 설정한 자세로 로봇 3D 시각화
+show(robot, q);
